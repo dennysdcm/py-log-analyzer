@@ -1,21 +1,11 @@
 from pathlib import Path
 
 
-def count_errors(log_path: Path) -> int:
+def count_contains(log_path: Path, token: str) -> int:
     count: int = 0
-    with log_path.open("r", encoding="utf-8") as f:
+    with log_path.open("r", encoding="utf") as f:
         for line in f:
-            if "ERROR" in line:
-                count += 1
-
-    return count
-
-
-def count_warnings(log_path: Path) -> int:
-    count: int = 0
-    with log_path.open("r", encoding="utf-8") as f:
-        for line in f:
-            if "WARNING" in line:
+            if token in line:
                 count += 1
 
     return count
@@ -34,8 +24,8 @@ def main():
         return
 
     total_lines: int = count_lines(log_file)
-    errors = count_errors(log_file)
-    warnings = count_warnings(log_file)
+    errors = count_contains(log_file, "ERROR")
+    warnings = count_contains(log_file, "WARNING")
 
     print(f"Lines: {total_lines}")
     print(f"Errors: {errors}")

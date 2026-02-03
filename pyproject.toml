@@ -1,3 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "log-analyzer"
+version = "0.1.0"
+description = "A streaming log analyzer tool"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "dcm" }
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "black",
+    "ruff"
+]
+
+[project.scripts]
+log-analyzer = "log_analyzer.cli:main"
+log-analyzer-debug = "log_analyzer.cli:debug_main"
+
 [tool.black]
 line-length = 88
 
@@ -8,6 +34,3 @@ line-length = 88
 [tool.mypy]
 python_version = "3.11"
 strict = true
-
-[tool.pytest.ini_options]
-pythonpath = ["."]

@@ -16,8 +16,6 @@ source .env/Scripts/activate
 
 ```sh
 python app/main.py
-
-python -m scripts.log_analyzer
 ```
 
 ## Format code
@@ -36,4 +34,12 @@ ruff check
 
 ```sh
 pytest
+```
+
+## Install package in Editable mode
+
+```sh
+pip install -e .
+pip show log-analyzer
+log analyzer
 ```

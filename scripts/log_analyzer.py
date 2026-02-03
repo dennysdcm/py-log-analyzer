@@ -1,8 +1,9 @@
 from pathlib import Path
 
-from app.analyzer import Analyzer
-from app.errors import LogAnalyzerError
-from app.readers import FileLogReader
+from log_analyzer.log_analyzer import FileLogReader
+
+from log_analyzer.analyzer import Analyzer
+from log_analyzer.errors import LogAnalyzerError
 
 
 def main() -> None:

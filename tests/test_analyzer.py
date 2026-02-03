@@ -1,5 +1,5 @@
-from app.analyzer import Analyzer
-from app.readers import StringLogReader
+from log_analyzer.analyzer import Analyzer
+from log_analyzer.readers import StringLogReader
 
 
 def test_analyze_basic_log() -> None:

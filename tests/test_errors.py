@@ -1,8 +1,8 @@
 import pytest
 
-from app.analyzer import Analyzer
-from app.errors import EmptyLogError
-from app.readers import StringLogReader
+from log_analyzer.analyzer import Analyzer
+from log_analyzer.errors import EmptyLogError
+from log_analyzer.readers import StringLogReader
 
 
 def test_empty_log_raises_error() -> None:

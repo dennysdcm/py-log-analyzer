@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from app.errors import LogFileNotFoundError
-from app.readers import FileLogReader
+from log_analyzer.errors import LogFileNotFoundError
+from log_analyzer.readers import FileLogReader
 
 
 def test_file_not_found() -> None:

@@ -1,7 +1,7 @@
 from pathlib import Path
 from typing import Iterable
 
-from app.errors import LogFileNotFoundError, LogReadError
+from log_analyzer.errors import LogFileNotFoundError, LogReadError
 
 
 class FileLogReader:

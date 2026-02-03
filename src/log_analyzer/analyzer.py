@@ -1,6 +1,6 @@
-from app.errors import EmptyLogError, LogAnalyzerError
-from app.models import LogStats
-from app.readers import FileLogReader
+from log_analyzer.errors import EmptyLogError, LogAnalyzerError
+from log_analyzer.models import LogStats
+from log_analyzer.readers import FileLogReader
 
 
 class Analyzer:

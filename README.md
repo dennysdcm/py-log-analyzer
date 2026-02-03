@@ -16,4 +16,17 @@ source .env/Scripts/activate
 
 ```sh
 python app/main.py
+python scripts/log_analyzer.py 
+```
+
+## Format code
+
+```sh
+black .
+```
+
+## Check lint
+
+```sh
+ruff check
 ```

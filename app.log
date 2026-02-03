@@ -1,0 +1,4 @@
+INFO Starting app
+ERROR Databse failed
+INFO Retrying
+ERROR Timeout

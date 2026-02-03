@@ -8,3 +8,7 @@ class LogFileNotFoundError(LogAnalyzerError):
 
 class LogReadError(LogAnalyzerError):
     """Raised when the log file cannot be read."""
+
+
+class EmptyLogError(Exception):
+    pass

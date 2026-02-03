@@ -31,3 +31,9 @@ black .
 ```sh
 ruff check
 ```
+
+## Run tests
+
+```sh
+pytest
+```

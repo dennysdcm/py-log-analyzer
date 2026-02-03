@@ -1,5 +1,4 @@
-
-from app.errors import LogAnalyzerError
+from app.errors import EmptyLogError, LogAnalyzerError
 from app.models import LogStats
 from app.readers import FileLogReader
 
@@ -32,8 +31,4 @@ class Analyzer:
 
 
 class InvalidLogFormatError(LogAnalyzerError):
-    pass
-
-
-class EmptyLogError(Exception):
     pass

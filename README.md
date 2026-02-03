@@ -16,7 +16,8 @@ source .env/Scripts/activate
 
 ```sh
 python app/main.py
-python scripts/log_analyzer.py 
+
+python -m scripts.log_analyzer
 ```
 
 ## Format code

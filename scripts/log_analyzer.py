@@ -1,20 +1,25 @@
 from pathlib import Path
 
-from app.analyzer import analyze_log
+from app.readers import FileLogReader
+from app.analyzer import Analyzer
 
 
 def main() -> None:
     log_file: Path = Path("app.log")
-    tokens = ["ERROR", "WARNING", "INFO"]
 
     if not log_file.exists():
         print("Log file not found.")
         return
 
-    result = analyze_log(log_file, tokens)
+    reader = FileLogReader(log_file)
+    analyzer = Analyzer(reader)
 
-    for key, value in result.items():
-        print(f"{key}: {value}")
+    stats = analyzer.analyze()
+
+    print(f"Lines: {stats.lines}")
+    print(f"Errors: {stats.errors}")
+    print(f"Warnings: {stats.warnings}")
+    print(f"Infos: {stats.infos}")
 
 
 if __name__ == "__main__":

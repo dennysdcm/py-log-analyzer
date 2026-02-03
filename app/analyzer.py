@@ -1,15 +1,27 @@
+from os import error
 from pathlib import Path
 
+from app.models import LogStats
+from app.readers import FileLogReader
 
-def analyze_log(log_path: Path, tokens: list[str]) -> dict[str, int]:
-    counts: dict[str, int] = {token: 0 for token in tokens}
-    counts["LINES"] = 0
 
-    with log_path.open("r", encoding="utf-8") as f:
-        for line in f:
-            counts["LINES"] += 1
-            for token in tokens:
-                if token in line:
-                    counts[token] += 1
+class Analyzer:
+    def __init__(self, reader: FileLogReader):
+        self.reader = reader
 
-    return counts
+    def analyze(self) -> LogStats:
+        lines = 0
+        errors = 0
+        warnings = 0
+        infos = 0
+
+        for line in self.reader.read_lines():
+            lines += 1
+            if "ERROR" in line:
+                errors += 1
+            if "WARNING" in line:
+                warnings += 1
+            if "INFO" in line:
+                infos += 1
+
+        return LogStats(lines=lines, errors=errors, warnings=warnings, infos=infos)

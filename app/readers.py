@@ -1,5 +1,7 @@
 from pathlib import Path
-from typing import Iterable, Iterator
+from typing import Iterable
+
+from app.errors import LogFileNotFoundError, LogReadError
 
 
 class FileLogReader:
@@ -7,9 +9,15 @@ class FileLogReader:
         self.path = path
 
     def read_lines(self) -> Iterable[str]:
-        with self.path.open("r", encoding="utf-8") as f:
-            for line in f:
-                yield line.rstrip("\n")
+        if not self.path.exists():
+            raise LogFileNotFoundError(f"Log file not found: {self.path}")
+
+        try:
+            with self.path.open("r", encoding="utf-8") as f:
+                for line in f:
+                    yield line.rstrip("\n")
+        except OSError as e:
+            raise LogReadError(f"Failed to read log file {self.path}") from e
 
 
 class StringLogReader:

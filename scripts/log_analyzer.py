@@ -1,20 +1,20 @@
 from pathlib import Path
 
-from app.readers import FileLogReader
 from app.analyzer import Analyzer
+from app.errors import LogAnalyzerError
+from app.readers import FileLogReader
 
 
 def main() -> None:
     log_file: Path = Path("app.log")
 
-    if not log_file.exists():
-        print("Log file not found.")
+    try:
+        reader = FileLogReader(log_file)
+        analyzer = Analyzer(reader)
+        stats = analyzer.analyze()
+    except LogAnalyzerError as e:
+        print(f"Error: {e}")
         return
-
-    reader = FileLogReader(log_file)
-    analyzer = Analyzer(reader)
-
-    stats = analyzer.analyze()
 
     print(f"Lines: {stats.lines}")
     print(f"Errors: {stats.errors}")

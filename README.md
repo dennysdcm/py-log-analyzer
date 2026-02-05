@@ -33,7 +33,7 @@ ruff check
 ## Run tests
 
 ```sh
-pytest
+pytest -v
 ```
 
 ## Install package in Editable mode

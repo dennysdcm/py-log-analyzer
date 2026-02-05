@@ -48,7 +48,24 @@ pytest --cov=log_analyzer --cov-fail-under=80
 ```sh
 pip install -e .
 pip show log-analyzer
-log analyzer
+log-analyzer
+```
+
+## Build distribution
+
+```sh
+pip install build
+python -m build
+```
+
+Test installing build artifact
+
+```sh
+pip uninstall log-analyzer -y
+pip install dist/log_analyzer-0.1.0-py3-none-any.whl
+
+python -c "import log_analyzer; print(log_analyzer)"
+pytest
 ```
 
 ## Profile current program

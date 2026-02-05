@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "log-analyzer"
-version = "0.1.0"
+version = "0.1.1"
 description = "A streaming log analyzer tool"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -23,6 +23,12 @@ dev = [
 [project.scripts]
 log-analyzer = "log_analyzer.cli:main"
 log-analyzer-debug = "log_analyzer.cli:debug_main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.black]
 line-length = 88

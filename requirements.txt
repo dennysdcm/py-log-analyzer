@@ -1,16 +1,25 @@
 black==26.1.0
+build==1.4.0
 cfgv==3.5.0
 click==8.3.1
 colorama==0.4.6
+coverage==7.13.3
 distlib==0.4.0
 filelock==3.20.3
 identify==2.6.16
+iniconfig==2.3.0
+-e git+https://github.com/dennysdcm/py-log-analyzer.git@03d91974f820e7bdeaa393f83e3144efafafaa4f#egg=log_analyzer
 mypy_extensions==1.1.0
 nodeenv==1.10.0
 packaging==26.0
 pathspec==1.0.4
 platformdirs==4.5.1
+pluggy==1.6.0
 pre_commit==4.5.1
+Pygments==2.19.2
+pyproject_hooks==1.2.0
+pytest==9.0.2
+pytest-cov==7.0.0
 pytokens==0.4.1
 PyYAML==6.0.3
 ruff==0.15.0

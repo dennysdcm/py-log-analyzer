@@ -34,6 +34,23 @@ def test_analyze_with_fixture(sample_analyzer: Analyzer) -> None:
     assert stats.infos == 2
 
 
+def test_analyzer_counts_lines_but_no_levels(tmp_path: Path) -> None:
+    log_content = "hello\nworld\nsomething\n"
+
+    log_file = tmp_path / "test.log"
+    log_file.write_text(log_content, encoding="utf-8")
+
+    reader = FileLogReader(log_file)
+    analyzer = Analyzer(reader)
+
+    stats = analyzer.analyze()
+
+    assert stats.lines == 3
+    assert stats.errors == 0
+    assert stats.warnings == 0
+    assert stats.infos == 0
+
+
 def test_analyzer_counts_level(tmp_path: Path) -> None:
     log_content = """INFO something
 ERROR something bad

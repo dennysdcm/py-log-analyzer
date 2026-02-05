@@ -35,6 +35,13 @@ ruff check
 ```sh
 pytest -v
 ```
+## Run code coverage
+
+```sh
+pytest --cov=log_analyzer --cov-report=html
+pytest --cov=log_analyzer --cov-report=term-missing
+pytest --cov=log_analyzer --cov-fail-under=80
+```
 
 ## Install package in Editable mode
 

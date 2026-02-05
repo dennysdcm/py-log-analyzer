@@ -43,3 +43,11 @@ pip install -e .
 pip show log-analyzer
 log analyzer
 ```
+
+## Profile current program
+
+```sh
+python -m cProfile -o profile_before.out -m log_analyzer.cli ./app.log
+python -m pstats profile_before.out
+
+```

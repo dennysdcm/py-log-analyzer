@@ -1,6 +1,10 @@
+import logging
+
 from log_analyzer.errors import EmptyLogError, LogAnalyzerError
 from log_analyzer.models import LogStats
 from log_analyzer.readers import FileLogReader
+
+logger = logging.getLogger(__name__)
 
 
 class Analyzer:
@@ -8,24 +12,35 @@ class Analyzer:
         self.reader = reader
 
     def analyze(self) -> LogStats:
+        logger.debug("Starting analysis")
+
         lines = 0
         errors = 0
         warnings = 0
         infos = 0
 
         for line in self.reader.read_lines():
-            if not line:
-                raise InvalidLogFormatError("Empty line in log")
             lines += 1
-            if "ERROR" in line:
+
+            level = line.split(" ", 1)[0]
+            if "ERROR" in level:
                 errors += 1
-            if "WARNING" in line:
+            elif "WARNING" in level:
                 warnings += 1
-            if "INFO" in line:
+            elif "INFO" in level:
                 infos += 1
 
         if lines == 0:
+            logger.error("log file is empty")
             raise EmptyLogError("Log file is empty")
+
+        logger.debug(
+            "Finished analysis: lines=%d, errors=%d, warnings=%d, info=%d",
+            lines,
+            errors,
+            warnings,
+            infos,
+        )
 
         return LogStats(lines=lines, errors=errors, warnings=warnings, infos=infos)
 

@@ -1,6 +1,7 @@
 import argparse
 import logging
 import os
+import tracemalloc
 from pathlib import Path
 
 from log_analyzer.analyzer import Analyzer
@@ -49,10 +50,10 @@ def build_parser() -> argparse.ArgumentParser:
 def main() -> None:
     parser = build_parser()
     args = parser.parse_args()
-
     configure_logging(args.verbose)
-    logger = logging.getLogger("log_analyzer.cli")
 
+    logger = logging.getLogger("log_analyzer.cli")
+    logger.info("Analyzing file: %s", args.path)
     show_info_env = os.getenv("LOG_ANALYZER_SHOW_INFO")
 
     if show_info_env is not None:
@@ -63,6 +64,8 @@ def main() -> None:
     logger.debug("Starting log analyzer")
     logger.debug("Arguments: %s", args)
 
+    tracemalloc.start()
+
     try:
         reader = FileLogReader(args.path)
         analyzer = Analyzer(reader)
@@ -70,6 +73,21 @@ def main() -> None:
     except LogAnalyzerError as e:
         logger.error("Analysis failed: %s", e)
         raise SystemExit(1) from e
+
+    # --- Memory Stats ----
+    current, peak = tracemalloc.get_traced_memory()
+    print(f"Current memory: {current / 1024 / 1024:.2f} MB")
+    print(f"Peak memory: {peak / 1024 / 1024: .2f} MB")
+
+    # --- Memory snapshot ---
+    snapshot = tracemalloc.take_snapshot()
+    top_stats = snapshot.statistics("lineno")
+
+    print("Top 10 memory allocations")
+    for stat in top_stats[:10]:
+        print(stat)
+
+    tracemalloc.stop()
 
     print(f"Lines: {stats.lines}")
     print(f"Errors: {stats.errors}")

@@ -28,8 +28,11 @@ log-analyzer-debug = "log_analyzer.cli:debug_main"
 line-length = 88
 
 [tool.ruff]
-select = ["E", "F", "I", "B"]
 line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
 
 [tool.mypy]
 python_version = "3.11"

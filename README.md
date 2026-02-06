@@ -68,6 +68,12 @@ python -c "import log_analyzer; print(log_analyzer)"
 pytest
 ```
 
+## Run log-analyzer command
+
+```sh
+LOG_LEVEL=DEBUG log-analyzer app.log --show-info
+```
+
 ## Profile current program
 
 ```sh

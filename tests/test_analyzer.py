@@ -1,3 +1,4 @@
+import logging
 from pathlib import Path
 
 import pytest
@@ -92,3 +93,13 @@ def test_analyzer_various_inputs(
     assert stats.errors == expected_errors
     assert stats.warnings == expected_warnings
     assert stats.infos == expected_infos
+
+
+def test_analyzer_logs_start(caplog, tmp_path):
+    path = tmp_path / "test.log"
+    path.write_text("INFO hello\n", encoding="utf-8")
+
+    with caplog.at_level(logging.DEBUG):
+        Analyzer(FileLogReader(path)).analyze()
+
+    assert "Starting analysis" in caplog.text

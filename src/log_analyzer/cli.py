@@ -6,6 +6,7 @@ from pathlib import Path
 
 from log_analyzer.analyzer import Analyzer
 from log_analyzer.errors import LogAnalyzerError
+from log_analyzer.logging_config import setup_logging
 from log_analyzer.readers import FileLogReader
 
 
@@ -23,16 +24,16 @@ def configure_logging(verbosity: int) -> None:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Streaming log analyzer")
+    parser = argparse.ArgumentParser(
+        prog="log-analyzer", description="Analyze log files and print basic statistics"
+    )
 
     parser.add_argument("path", type=Path, help="Path to the log file to analyze")
 
     parser.add_argument(
-        "-v",
-        "--verbose",
-        action="count",
-        default=0,
-        help="Increase verbosity (-v = INFO, -vv = DEBUG)",
+        "--log-level",
+        default=None,
+        help="Logging Level (DEBUG, INFO, WARNING, ERROR, CRITICAL)",
     )
 
     parser.add_argument(
@@ -40,19 +41,22 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Show INFO count (can be disabled via env var)",
     )
+
     parser.add_argument(
         "--fail-on-warnings", action="store_true", help="Exit with error if warning > 0"
     )
-
     return parser
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
-    args = parser.parse_args()
-    configure_logging(args.verbose)
+    args = parser.parse_args(argv)
 
-    logger = logging.getLogger("log_analyzer.cli")
+    if args.log_level:
+        os.environ["LOG_LEVEL"] = args.log_level
+
+    setup_logging()
+    logger = logging.getLogger(__name__)
     logger.info("Analyzing file: %s", args.path)
     show_info_env = os.getenv("LOG_ANALYZER_SHOW_INFO")
 
@@ -73,6 +77,8 @@ def main() -> None:
     except LogAnalyzerError as e:
         logger.error("Analysis failed: %s", e)
         raise SystemExit(1) from e
+
+    logger.info("Completed analyzing file: %s", args.path)
 
     # --- Memory Stats ----
     current, peak = tracemalloc.get_traced_memory()
@@ -99,3 +105,5 @@ def main() -> None:
     if args.fail_on_warnings and stats.warnings > 0:
         logger.warning("Warnings detected and fail-on-warning is set")
         raise SystemExit(2)
+
+    return 0

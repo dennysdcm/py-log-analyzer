@@ -31,7 +31,7 @@ class Analyzer:
                 infos += 1
 
         if lines == 0:
-            logger.error("log file is empty")
+            logger.error("Log file is empty")
             raise EmptyLogError("Log file is empty")
 
         logger.debug(

@@ -62,7 +62,7 @@ Test installing build artifact
 
 ```sh
 pip uninstall log-analyzer -y
-pip install dist/log_analyzer-0.1.0-py3-none-any.whl
+pip install dist/log_analyzer-0.1.1-py3-none-any.whl
 
 python -c "import log_analyzer; print(log_analyzer)"
 pytest
@@ -74,4 +74,12 @@ pytest
 python -m cProfile -o profile_before.out -m log_analyzer.cli ./app.log
 python -m pstats profile_before.out
 
+```
+
+## CI Best Practice
+
+```sh
+pip install -r requirements.txt
+pip install -e .
+pytest
 ```
